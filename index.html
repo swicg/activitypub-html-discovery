@@ -45,7 +45,7 @@
     object that represents the same resource as an [[HTML]] page, and conversely the HTML page that represents the same resource as an ActivityPub object.</p>
     <p>Social data is a "resource" like a person, image, or place. That resource can have multiple representations. Representations often differ by media type.</p>
     <p>One representation is an <dfn>ActivityPub object</dfn>, as described in the <a href="https://www.w3.org/TR/activitypub/#obj">Objects</a> section of the <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> recommendation. The ActivityPub object has an <code>id</code> property which is dereferenceable, as described in <a href="https://www.w3.org/TR/activitypub/#obj-id">Object Identifiers</a>.</p>
-    <p>Another representation is an <dfn>HTML document</dfn>. The HTML representation will also have an URL. The object <code>id</code> and HTML document URL may be the same URL.</p>
+    <p>Another representation is an <dfn>HTML document</dfn>. The HTML representation will also have a URL. The object <code>id</code> and HTML document URL may be the same URL.</p>
     <p>The ActivityPub object and the HTML document have an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-alternate">"alternate"</a> relationship, which in the HTML documentation is defined as "an alternate representation of the current document."</p>
     <p>Some resources have a relationship to another resource,
     which is its <dfn>author</dfn> or creator. The author resource has an
@@ -83,7 +83,7 @@
       proactive negotiation</a> using the <a href=
       "https://datatracker.ietf.org/doc/html/rfc9110#field.accept">
       Accept</a> header.</p>
-      <p>Publishers SHOULD publish HTML documents with an URL that is identical to the ActivityPub object identifier. Publishers SHOULD support proactive negotiation to retrieve the HTML and Activity Streams representations of the resource. Publishers MAY support other representations of the resource.</p>
+      <p>Publishers SHOULD publish HTML documents with a URL that is identical to the ActivityPub object identifier. Publishers SHOULD support proactive negotiation to retrieve the HTML and Activity Streams representations of the resource. Publishers MAY support other representations of the resource.</p>
       <aside class="example">
         <p>Given the URL <code>https://mixed.example/some/path/to/note-1</code>, a
         consumer could attempt to retrieve the
@@ -109,7 +109,7 @@
       </aside>
       <aside class="example">
         <p>Alternately, the server may respond with a <code>303
-        See Other</code> to indicate the location of a information resource containing information about the logical resource (which might not be possible to represent directly over HTTP).</p>
+        See Other</code> to indicate the location of an information resource containing information about the logical resource (which might not be possible to represent directly over HTTP).</p>
         <pre class="HTTP">
           HTTP/1.1 303 See Other
           Location: https://mixed.example/different/path/to/note-1.jsonld
@@ -271,7 +271,7 @@
       <h3>WebFinger</h3>
       <p>WebFinger [[RFC7033]]
       is a standard for discovering metadata about a resource
-      identified with an URI, especially an acct: URI [[RFC7565]].
+      identified with a URI, especially an acct: URI [[RFC7565]].
       Finding the ActivityPub URL for an
       actor identified with an <code>acct:</code> URI is
       described in the <a href=
@@ -281,7 +281,7 @@
       HTML pages with <code>https:</code> URLs.</p>
       <p>Publishers MAY include a link in the <code>links</code> property of a Webfinger response for an HTML document identifying the ActivityPub object that is an alternate representation. The <code>rel</code> property of the link MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.</p>
       <aside class="example">
-        <p>Given an URL for a document, like
+        <p>Given a URL for a document, like
         <code>https://html.example/group-1.html</code>, a GET request
         can be made to a WebFinger endpoint URL in the <code>/.well-known/</code> path
         of the domain for the URL, as follows:</p>
