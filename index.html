@@ -227,7 +227,7 @@
     </section>
     <section id="url-to-activitypub-link-header">
       <h3>HTTP Link header</h3>
-      <p>Publishers MAY include a Link
+      <p>Publishers SHOULD include a Link
       header [[RFC8288]] in HTTP responses for an HTML document to identify the ActivityPub object that is an alternate representation of the resource. The <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.</p>
       <aside class="example">
         <p>Given a URL whose default HTTP representation has HTML content, such as
@@ -405,7 +405,7 @@
     </section>
     <section id="id-to-http-link-header">
       <h3>HTTP Link header</h3>
-      <p>Publishers MAY use the <code>Link</code> header in the HTTP response for an ActivityPub object to
+      <p>Publishers SHOULD use the <code>Link</code> header in the HTTP response for an ActivityPub object to
       identify an HTML page that is an alternate representation of the resource. The <code>Link</code> header <code>rel</code> parameter MUST be
       <code>alternate</code>. The <code>type</code> parameter
       MUST be <code>text/html</code>.</p>
