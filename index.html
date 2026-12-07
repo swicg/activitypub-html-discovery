@@ -496,29 +496,28 @@
   </section>
   <section id="html-to-author-activitypub">
     <h2>HTML document to author ActivityPub object</h2>
-    <p>This section describes techniques for discovering an
-    ActivityPub author object using the HTML document. The HTML representation's URL may come from
-    ActivityPub properties, links in other content, or by other
-    means.</p>
-    <p>If these techniques do not succeed, consumers can fetch the
-    content of the HTML document and use one of the techniques that
-    require HTML as input.</p>
+    <p>There are three main ways to declare a relationship between the HTML document and the ActivityPub object that represents its author.
+    </p>
+    <ul>
+      <li>Indirectly, by <a href="#html-to-activitypub">declaring</a> that an HTML document and an ActivityPub object represent the same resource. The <a href="https://www.w3.org/TR/activitystreams-vocabulary/#dfn-attributedto">attributedTo</a> property of the ActivityPub object links to its author.</li>
+      <li>Indirectly, by declaring that an HTML document has an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-author">author</a> relationship with another HTML document, if that author HTML document in turn has an ActivityPub object that  <a href="#html-to-activitypub">represents the same resource</a>.</li>
+      <li>Directly, using one of the following techniques.</li>
+    </ul>
+    <figure id="fig-author-discovery">
+      <img
+        src="html-to-author-activitypub-object.svg"
+        alt="An HTML document links to its author's ActivityPub object directly,
+            through its alternate ActivityPub object using attributedTo,
+            or through its author's HTML page and that page's alternate ActivityPub object.">
+      <figcaption>Direct and indirect paths from an HTML document to its author's ActivityPub object.</figcaption>
+    </figure>
+    <p>These direct techniques are especially valuable when intermediate representations like an author HTML page or a content ActivityPub object are not implemented.</p>
     <section id="url-to-author-activitypub-link-header">
       <h3>HTTP Link header</h3>
-      <p>The <code>Link</code> header can also be used to identify
-      the author of an HTML page. The <a href=
-      "https://html.spec.whatwg.org/multipage/links.html#link-type-author">
-      author</a> link relation identifies the author of a resource. So,
-      a publisher can use a <code>Link</code> header with a <code>rel</code> property equal to "author" and a <code>type</code> property equal to
-      an ActivityPub-compatible media type to indicate the ActivityPub
-      representation of the author of the object.</p>
-      <p>Actors in ActivityPub are sometimes referenced by an acct: URI using WebFinger. In this case, the <code>Link</code> header may not include a <code>type</code> property. Note that, according to [[RFC7565]], acct: URIs are not dereferenceable on their own, e.g. as the value of an <code>href</code> attribute. Out-of-band knowledge is needed to obtain information about an acct: resource, such as a WebFinger query, but no specific mechanism is guaranteed to work with acct: URIs.</p>
-      <p>This technique has the advantage of requiring a minimum
-      amount of data transfer and complicated parsing of data
-      structures. It can also be used with different media types
-      than just HTML; for example, a JPEG image.</p>
-      <section>
-        <h4>Example</h4>
+      <p>Publishers SHOULD provide a <code>Link</code> header to identify
+      the author of an HTML page. The <code>rel</code> property MUST be  <code>author</code> and the <code>type</code> property SHOULD be
+      <code>application/activity+json</code> or its equivalent <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>.</p>
+      <aside class="example">
         <p>Given an HTML page at
         <code>https://html.example/files/video-33.html</code> that
         represents a <code>Video</code> object, the consumer can
@@ -540,6 +539,8 @@
         other represents the <code>Person</code> that authored the
         video. The <code>rel</code> value of "author" distinguishes
         the author link.</p>
+      </aside>
+      <aside class="example">
         <p>As an example with an acct: URI for the author,
           given an HTML page at
         <code>https://html.example/files/event-229.html</code> that
@@ -556,26 +557,14 @@
           Link: &lt;https://ap.example/api/event/event-229.jsonld&gt;; rel="alternate"; type="application/activity+json"
           Link: &lt;acct:username@social.example&gt;; rel="author"
         </pre>
-        <p>
-          The acct: URI may be tried with <a href="https://www.w3.org/community/reports/socialcg/CG-FINAL-apwf-20240608/#forward-discovery">WebFinger forward discovery</a> to potentially obtain the ActivityPub resource for the author.</p>
-      </section>
+      </aside>
     </section>
     <section id="html-to-author-activitypub-link-element">
       <h3>HTML &lt;link&gt; element</h3>
-      <p>The ActivityPub id of the author of an object represented
-      by an HTML document can also be found using the HTML
-      &lt;link&gt; element. As with the HTTP <code>Link</code>
-      header, if a &lt;link&gt; element has a <code>rel</code>
-      attribute equal to "author" and a <code>type</code> attribute
-      equal to an ActivityPub-compatible media type, its <code>href</code>
-      property can be the URL of the ActivityPub object representing
-      the author.</p>
-      <p>Alternately, an ActivityPub actor could be referenced indirectly with an acct: URI which may be tried with <a href="https://www.w3.org/community/reports/socialcg/CG-FINAL-apwf-20240608/#forward-discovery">WebFinger forward discovery</a>, in which case the <code>type</code> property would be undefined.</p>
-      <p>This technique is useful when the HTML page is already
-      downloaded and available, such as within a browser
-      environment.</p>
-      <section>
-        <h4>Example</h4>
+      <p>Publishers SHOULD provide a <code>link</code> element to identify
+      the author of an HTML page. The <code>rel</code> property MUST be  <code>author</code> and the <code>type</code> property must be
+      <code>application/activity+json</code> or its equivalent <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>.</p>
+      <aside class="example">
         <p>Given an HTML page at
         <code>https://html.example/files/document-40.html</code>
         that represents a <code>Document</code> object, the
@@ -596,11 +585,8 @@
             &lt;/body&gt;
           &lt;/html&gt;
         </pre>
-        <p>In this example, the &lt;link&gt; element with the
-        <code>rel</code> attribute set to "author" and the
-        <code>type</code> attribute set to
-        "application/activity+json" is the author of the
-        document.</p>
+      </aside>
+      <aside class="example">
         <p>For an acct: URI, an HTML page at
         <code>https://html.example/files/image-55.html</code>
         that represents an <code>Image</code> object, the
@@ -620,25 +606,20 @@
             &lt;/body&gt;
           &lt;/html&gt;
         </pre>
-        <p>A consumer could try to use <a href="https://www.w3.org/community/reports/socialcg/CG-FINAL-apwf-20240608/#forward-discovery">WebFinger forward discovery</a> to potentially discover the ActivityPub ID of the author from the acct: URI.</p>
-      </section>
+      </aside>
     </section>
     <section id="html-to-author-activitypub-fediverse-creator">
       <h3>fediverse:creator</h3>
-      <p>Another option is the <code>fediverse:creator</code>
-      meta tag, <a href=
+      <p>Publishers MAY include the <code>fediverse:creator</code>
+      <code>meta</code> tag, <a href=
       "https://blog.joinmastodon.org/2024/07/highlighting-journalism-on-mastodon/">
-      developed by Mastodon</a>. This tag is used to identify
-      a document creator's Fediverse profile. Its value is the Fediverse handle of
+      developed by Mastodon</a> to identify the document creator's Fediverse profile. Its value MUST be the Fediverse handle of
       the creator, prefixed with an <code>@</code> character, not
-      an <code>acct:</code> URL. The consumer can try using <a href="https://www.w3.org/community/reports/socialcg/CG-FINAL-apwf-20240608/#forward-discovery">WebFinger forward discovery</a> to potentially find the ActivityPub object corresponding to the
-      creator.</p>
-      <section>
-        <h4>Example</h4>
-        <p>Given an HTML page at
+      an <code>acct:</code> URL.</p>
+      <aside class="example">
+        <p>An HTML page at
         <code>https://html.example/files/video-40.html</code> that
-        represents a <code>Video</code> object, the consumer can
-        use metadata to identify the Fediverse handle of the
+        represents a <code>Video</code> object includes the Fediverse handle of the
         creator of the video:</p>
         <pre class="HTML">
           &lt;!doctype html&gt;
@@ -652,67 +633,7 @@
             &lt;/body&gt;
           &lt;/html&gt;
         </pre>
-        <p>In this example, the <code>fediverse:creator</code>
-        property is the Fediverse handle of the creator of the video,
-        prefixed with the <code>@</code> symbol. The Fediverse handle
-        can be used to find the ActivityPub object corresponding to
-        the creator.</p>
-      </section>
-    </section>
-    <section id="html-to-author-activitypub-opengraph">
-      <h3>OpenGraph Protocol</h3>
-      <p>The <a href="https://ogp.me/">OpenGraph Protocol</a> is a
-      set of metadata properties that can be included in an HTML
-      document to provide information about the document. Several
-      of these properties can be used to identify the author of the
-      document; usually with the URL of an HTML page that has a
-      <a href="https://ogp.me/#type_profile">profile</a> type.</p>
-      <ul>
-        <li><code>music:musician</code> identifies the creator of a
-        song or album.</li>
-        <li><code>music:creator</code> identifies the creator of a
-        playlist or station.</li>
-        <li><code>video:actor</code> identifies the actor in a
-        video.</li>
-        <li><code>video:director</code> identifies the director of
-        a video.</li>
-        <li><code>video:writer</code> identifies the writer of a
-        video.</li>
-        <li><code>article:author</code> identifies the author of an
-        article.</li>
-        <li><code>book:author</code> identifies the author of a
-        book.</li>
-      </ul>
-      <p>For these properties, the most likely discovery path is to
-      follow the property's URL value to an HTML page for the
-      profile, and then use <a href="#html-to-activitypub">HTML to ActivityPub</a> discovery to find the ActivityPub object corresponding to
-      that profile.</p>
-      <p>The advantage of using OGP for metadata is that it is
-      widely implemented by Web publishing systems.</p>
-      <section>
-        <h4>Example</h4>
-        <p>Given an HTML page at
-        <code>https://html.example/files/article-40.html</code>
-        that represents a <code>Article</code> object, the consumer
-        can use the OpenGraph metadata to identify the URL of HTML
-        profile for the author of the article:</p>
-        <pre class="HTML">
-          &lt;!doctype html&gt;
-          &lt;html&gt;
-            &lt;head&gt;
-              &lt;title&gt;Article 40&lt;/title&gt;
-              &lt;meta property="article:author" content="https://html.example/profiles/person-7.html" /&gt;
-            &lt;/head&gt;
-            &lt;body&gt;
-              &lt;!-- rest of the page --&gt;
-            &lt;/body&gt;
-          &lt;/html&gt;
-        </pre>
-        <p>In this example, the <code>article:author</code>
-        property is the author of the document. (Note that
-        OpenGraph Protocol uses the [[html-rdfa]]
-        <code>property</code> attribute for metadata, not the <code>name</code> property from HTML.)</p>
-      </section>
+      </aside>
     </section>
   </section>
   <section id="user-stories" class="appendix">
