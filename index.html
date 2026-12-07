@@ -41,21 +41,21 @@
     <p>[[ActivityPub]] is a standard for publishing structured social
     network data on the Web in [[JSON-LD]] format and sharing that data
     from client to server and from server to server. This document
-    describes several methods for discovering the ActivityPub
-    object that represents the same resource as an [[HTML]] page, and conversely the HTML page that represents the same resource as an ActivityPub object.</p>
+    describes several methods for discovering the <a data-lt="ActivityPub object">ActivityPub
+    object</a> that represents the same resource as an [[HTML]] page, and conversely the HTML page that represents the same resource as an <a>ActivityPub object</a>.</p>
     <p>Social data is a "resource" like a person, image, or place. That resource can have multiple representations. Representations often differ by media type.</p>
-    <p>One representation is an <dfn>ActivityPub object</dfn>, as described in the <a href="https://www.w3.org/TR/activitypub/#obj">Objects</a> section of the <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> recommendation. The ActivityPub object has an <code>id</code> property which is dereferenceable, as described in <a href="https://www.w3.org/TR/activitypub/#obj-id">Object Identifiers</a>.</p>
-    <p>Another representation is an <dfn>HTML document</dfn>. The HTML representation will also have a URL. The object <code>id</code> and HTML document URL may be the same URL.</p>
-    <p>The ActivityPub object and the HTML document have an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-alternate">"alternate"</a> relationship, which in the HTML documentation is defined as "an alternate representation of the current document."</p>
+    <p>One representation is an <dfn>ActivityPub object</dfn>, as described in the <a href="https://www.w3.org/TR/activitypub/#obj">Objects</a> section of the <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> recommendation. The <a>ActivityPub object</a> has an <code>id</code> property which is dereferenceable, as described in <a href="https://www.w3.org/TR/activitypub/#obj-id">Object Identifiers</a>.</p>
+    <p>Another representation is an <dfn>HTML document</dfn>. The HTML representation will also have a URL. The object <code>id</code> and <a>HTML document</a> URL may be the same URL.</p>
+    <p>The <a>ActivityPub object</a> and the <a>HTML document</a> have an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-alternate">"alternate"</a> relationship, which in the HTML documentation is defined as "an alternate representation of the current document."</p>
     <p>Some resources have a relationship to another resource,
-    which is its <dfn>author</dfn> or creator. The author resource has an
-    ActivityPub object representation (again, if it doesn't, it's
+    which is its <dfn>author</dfn> or creator. The <a>author</a> resource has an
+    <a>ActivityPub object</a> representation (again, if it doesn't, it's
     not covered by this document!) and may have an HTML
-    representation. An author or creator is often an <a href="https://www.w3.org/TR/activitypub/#actors">ActivityPub actor</a>, defined in the ActivityPub specification as an ActivityPub object with specific properties for sending and receiving activities.</p>
-    <p>A resource may have an author resource with an ActivityPub object
-    representation, but not have its own ActivityPub object
+    representation. An <a>author</a> or creator is often an <a href="https://www.w3.org/TR/activitypub/#actors">ActivityPub actor</a>, defined in the ActivityPub specification as an <a>ActivityPub object</a> with specific properties for sending and receiving activities.</p>
+    <p>A resource may have an <a>author</a> resource with an <a>ActivityPub object</a>
+    representation, but not have its own <a>ActivityPub object</a>
     representation. An example is an article published in a
-    content-management system (CMS) that is attributed to an author
+    content-management system (CMS) that is attributed to an <a>author</a>
     who wants to receive credit and/or feedback for the work
     via a representative ActivityPub actor.</p>
     <p>In this document, the terms "<a href=
@@ -66,13 +66,13 @@
     extended to include implementations that publish or consume
     HTML representations of resources with ActivityPub
     representations.</p>
-    <p>Different consumers operate better on representations with different media types. Web browsers present HTML documents to the end user. ActivityPub clients and servers can read and transform ActivityPub objects. Discovery is a process in which consumers can use properties of one representation of a resource to get the <code>id</code> or URL of another representation.</p>
+    <p>Different consumers operate better on representations with different media types. Web browsers present <a data-lt="HTML document">HTML documents</a> to the end user. ActivityPub clients and servers can read and transform <a data-lt="ActivityPub object">ActivityPub objects</a>. Discovery is a process in which consumers can use properties of one representation of a resource to get the <code>id</code> or URL of another representation.</p>
     <p>This document describes methods that publishers can use to enable discovery by consumers. The <a href="#user-stories">User Stories</a> section presents some scenarios in which discovery is useful.</p>
   </section>
   <section id="conformance"></section>
   <section id="html-to-activitypub">
-    <h2>HTML Document to ActivityPub object</h2>
-    <p>Publishers of HTML documents can declare a connection with an ActivityPub object that is an alternate representation of the resource.</p>
+    <h2><a>HTML Document</a> to <a>ActivityPub object</a></h2>
+    <p>Publishers of <a data-lt="HTML document">HTML documents</a> can declare a connection with an <a>ActivityPub object</a> that is an alternate representation of the resource.</p>
     <section id="url-to-activitypub-content-negotiation">
       <h3>Content negotiation</h3>
       <p><a href=
@@ -84,11 +84,11 @@
       proactive negotiation</a> using the <a href=
       "https://datatracker.ietf.org/doc/html/rfc9110#field.accept">
       Accept</a> header.</p>
-      <p>Publishers SHOULD publish HTML documents with a URL that is identical to the ActivityPub object identifier. Publishers SHOULD support proactive negotiation to retrieve the HTML and Activity Streams representations of the resource. Publishers MAY support other representations of the resource.</p>
+      <p>Publishers SHOULD publish <a data-lt="HTML document">HTML documents</a> with a URL that is identical to the <a>ActivityPub object</a> identifier. Publishers SHOULD support proactive negotiation to retrieve the HTML and Activity Streams representations of the resource. Publishers MAY support other representations of the resource.</p>
       <aside class="example">
         <p>Given the URL <code>https://mixed.example/some/path/to/note-1</code>, a
         consumer could attempt to retrieve the
-        ActivityPub object using this HTTP request:</p>
+        <a>ActivityPub object</a> using this HTTP request:</p>
         <pre class="HTTP">
           GET /some/path/to/note-1 HTTP/1.1
           Host: mixed.example
@@ -122,15 +122,15 @@
       <p>The <a href=
       "https://html.spec.whatwg.org/multipage/semantics.html#the-link-element">
       link</a> element is a metadata element used in the
-      <code>&lt;head&gt;</code> section of an HTML document. It
+      <code>&lt;head&gt;</code> section of an <a>HTML document</a>. It
       provides links for the whole document, using a number of
       different link relations.</p>
       <p>
-        Publishers SHOULD include a <code>link</code> element for the ActivityPub object that is an alternate representation of the resource. The <code>link</code> element&apos;s <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.
+        Publishers SHOULD include a <code>link</code> element for the <a>ActivityPub object</a> that is an alternate representation of the resource. The <code>link</code> element&apos;s <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the <a>ActivityPub object</a>.
       </p>
       <aside class="example">
-        <p>To indicate the ActivityPub object that represents the same resource, the HTML
-        document at <code>https://html.example/watch/video-1.html</code>
+        <p>To indicate the <a>ActivityPub object</a> that represents the same resource, the <a data-lt="HTML document">HTML
+        document</a> at <code>https://html.example/watch/video-1.html</code>
         could include the following link element:</p>
         <pre class="HTML">
           &lt;!doctype html&gt;
@@ -154,15 +154,15 @@
       <p>The <a href=
       "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element">
       a</a> element is an element used in the
-      <code>&lt;body&gt;</code> section of an HTML document. It can
+      <code>&lt;body&gt;</code> section of an <a>HTML document</a>. It can
       be used to define relationships with other documents, with
       the benefit that the link is (usually) visible and clickable
       by a reader.</p>
       <p>
-        Publishers MAY include an <code>a</code> element for the ActivityPub object that is an alternate representation of the resource. The <code>a</code> element&apos;s <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.
+        Publishers MAY include an <code>a</code> element for the <a>ActivityPub object</a> that is an alternate representation of the resource. The <code>a</code> element&apos;s <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the <a>ActivityPub object</a>.
       </p>
       <aside class="example">
-        <p>To indicate the ActivityPub object that represents the same resource, the HTML page at
+        <p>To indicate the <a>ActivityPub object</a> that represents the same resource, the HTML page at
         <code>https://html.example/profiles/person-1.html</code>
         could include the following <code>a</code> element:</p>
         <pre class="HTML">
@@ -186,12 +186,12 @@
     </section>
     <section id="html-to-activitypub-embedded-json-ld">
       <h3>Embedded JSON-LD</h3>
-      <p>HTML documents can include <a href=
+      <p><a data-lt="HTML document">HTML documents</a> can include <a href=
       "https://www.w3.org/TR/json-ld11/#embedding-json-ld-in-html-documents">JSON-LD</a> data in a
       <code>&lt;script&gt;</code> element. This data
       can be used to provide metadata about the document, including
-      an associated ActivityPub object.</p>
-      <p>Publishers MAY include embedded JSON-LD in an HTML document to identify the ActivityPub object that is its alternate representation. The <code>script</code> element for the embedded JSON-LD MUST be a child of the <code>head</code> element of the HTML document. The script contents MUST be an <a href="https://www.w3.org/TR/activitystreams-core/#dfn-activity-streams-document">Activity Streams Document</a>. The <code>id</code> property of the root value MUST be the ActivityPub object identifier. Publishers MAY include other properties of the ActivityPub object in the embedded JSON-LD.</p>
+      an associated <a>ActivityPub object</a>.</p>
+      <p>Publishers MAY include embedded JSON-LD in an <a>HTML document</a> to identify the <a>ActivityPub object</a> that is its alternate representation. The <code>script</code> element for the embedded JSON-LD MUST be a child of the <code>head</code> element of the <a>HTML document</a>. The script contents MUST be an <a href="https://www.w3.org/TR/activitystreams-core/#dfn-activity-streams-document">Activity Streams Document</a>. The <code>id</code> property of the root value MUST be the <a>ActivityPub object</a> identifier. Publishers MAY include other properties of the <a>ActivityPub object</a> in the embedded JSON-LD.</p>
       <aside class="example">
         <p>Given a page that shows an image at
         <code>https://html.example/gallery/image-17.html</code>, the
@@ -229,7 +229,7 @@
     <section id="url-to-activitypub-link-header">
       <h3>HTTP Link header</h3>
       <p>Publishers SHOULD include a Link
-      header [[RFC8288]] in HTTP responses for an HTML document to identify the ActivityPub object that is an alternate representation of the resource. The <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.</p>
+      header [[RFC8288]] in HTTP responses for an <a>HTML document</a> to identify the <a>ActivityPub object</a> that is an alternate representation of the resource. The <code>rel</code> property MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the <a>ActivityPub object</a>.</p>
       <aside class="example">
         <p>Given a URL whose default HTTP representation has HTML content, such as
         <code>https://html.example/user/test1/article-1</code>, the
@@ -280,7 +280,7 @@
       ActivityPub and WebFinger</a> report. However, WebFinger can
       be used to find metadata about other resources, including
       HTML pages with <code>https:</code> URLs.</p>
-      <p>Publishers MAY include a link in the <code>links</code> property of a WebFinger response for an HTML document identifying the ActivityPub object that is an alternate representation. The <code>rel</code> property of the link MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.</p>
+      <p>Publishers MAY include a link in the <code>links</code> property of a WebFinger response for an <a>HTML document</a> identifying the <a>ActivityPub object</a> that is an alternate representation. The <code>rel</code> property of the link MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the <a>ActivityPub object</a>.</p>
       <aside class="example">
         <p>Given a URL for a document, like
         <code>https://html.example/group-1.html</code>, a GET request
@@ -313,13 +313,13 @@
     </section>
   </section>
   <section id="activitypub-to-html">
-    <h2>ActivityPub object to HTML Document</h2>
-    <p>Publishers of ActivityPub objects can declare a connection with an HTML document that is an alternate representation of the resource.</p>
+    <h2><a>ActivityPub object</a> to <a>HTML Document</a></h2>
+    <p>Publishers of <a data-lt="ActivityPub object">ActivityPub objects</a> can declare a connection with an <a>HTML document</a> that is an alternate representation of the resource.</p>
     <section id="id-to-html-content-negotiation">
       <h3>Content negotiation</h3>
       <p>Publishers SHOULD support proactive negotiation <a href="#url-to-activitypub-content-negotiation">as described for HTML to ActivityPub discovery</a>.</p>
       <aside class="example">
-        <p>Given the URL for an ActivityPub object, such as
+        <p>Given the URL for an <a>ActivityPub object</a>, such as
         <code>https://mixed.example/some/path/to/note-1</code>, a
         consumer could attempt to retrieve the corresponding HTML
         resource using this HTTP request:</p>
@@ -328,7 +328,7 @@
           Host: mixed.example
           Accept: text/html
         </pre>
-        <p>A compliant server may respond with the HTML document in
+        <p>A compliant server may respond with the <a>HTML document</a> in
         the body content of the response:</p>
         <pre class="HTTP">
           HTTP/1.1 200 OK
@@ -354,12 +354,12 @@
     </section>
     <section id="activitypub-to-html-url">
       <h3><code>url</code> property</h3>
-      <p>ActivityPub objects can have an optional <code>url</code>
+      <p><a data-lt="ActivityPub object">ActivityPub objects</a> can have an optional <code>url</code>
       property, which "[i]dentifies one or more links to
       representations of the object."</p>
-      <p>ActivityPub object publishers SHOULD include a value for the <code>url</code> property for the object to identify the HTML document that is an alternate representation of the resource. The <code>url</code> property value SHOULD be an object with the <code>Link</code> object type. The link MUST have a <code>mediaType</code> property with value <code>text/html</code>. The link MUST have an <code>href</code> property with the HTML document URL as the value. The link MAY have a <code>rel</code> property with value <code>alternate</code>.</p>
+      <p><a>ActivityPub object</a> publishers SHOULD include a value for the <code>url</code> property for the object to identify the <a>HTML document</a> that is an alternate representation of the resource. The <code>url</code> property value SHOULD be an object with the <code>Link</code> object type. The link MUST have a <code>mediaType</code> property with value <code>text/html</code>. The link MUST have an <code>href</code> property with the <a>HTML document</a> URL as the value. The link MAY have a <code>rel</code> property with value <code>alternate</code>.</p>
       <aside class="example">
-        <p>In this ActivityPub object, the <code>url</code> property is a
+        <p>In this <a>ActivityPub object</a>, the <code>url</code> property is a
         full <code>Link</code>-type object with
         <code>mediaType</code> property equal to "text/html".</p>
         <pre class="json">
@@ -379,7 +379,7 @@
         </pre>
       </aside>
       <aside class="example">
-        <p>In this ActivityPub object, the <code>url</code> property is
+        <p>In this <a>ActivityPub object</a>, the <code>url</code> property is
         an array of <code>Link</code>-type objects with different
         <code>mediaType</code> properties.</p>
         <pre class="json">
@@ -406,12 +406,12 @@
     </section>
     <section id="id-to-http-link-header">
       <h3>HTTP Link header</h3>
-      <p>Publishers SHOULD use the <code>Link</code> header in the HTTP response for an ActivityPub object to
+      <p>Publishers SHOULD use the <code>Link</code> header in the HTTP response for an <a>ActivityPub object</a> to
       identify an HTML page that is an alternate representation of the resource. The <code>Link</code> header <code>rel</code> parameter MUST be
       <code>alternate</code>. The <code>type</code> parameter
       MUST be <code>text/html</code>.</p>
       <aside class="example">
-        <p>Given an ActivityPub object at
+        <p>Given an <a>ActivityPub object</a> at
         <code>https://ap.example/some/path/person-1.jsonld</code>,
         a consumer could use a <code>HEAD</code> HTTP request to
         get the relevant headers for the resource:</p>
@@ -430,7 +430,7 @@
     </section>
     <section id="id-to-html-webfinger">
       <h3>WebFinger</h3>
-      <p>Publishers MAY identify the HTML representation of the resource in the WebFinger output for an ActivityPub object identifier.</p>
+      <p>Publishers MAY identify the HTML representation of the resource in the WebFinger output for an <a>ActivityPub object</a> identifier.</p>
       <p>Publishers SHOULD include a link object in the <code>links</code> property of the output with a <code>rel</code> property set to <code>alternate</code>, the <code>type</code> property set to <code>text/html</code>, and the <code>href</code> property set to the URL of the related HTML page.</p>
       <p>Publishers MAY include a link object in the <code>links</code> property of the output with a <code>rel</code> property
       set to <code>http://webfinger.net/rel/profile-page</code> and the <code>href</code> property set to the URL of the related HTML page. The link's <code>type</code> property MAY be set to <code>text/html</code>.</p>
@@ -496,12 +496,12 @@
     </section>
   </section>
   <section id="html-to-author-activitypub">
-    <h2>HTML document to author ActivityPub object</h2>
-    <p>There are three main ways to declare a relationship between the HTML document and the ActivityPub object that represents its author.
+    <h2><a>HTML document</a> to <a>author</a> <a>ActivityPub object</a></h2>
+    <p>There are three main ways to declare a relationship between the <a>HTML document</a> and the <a>ActivityPub object</a> that represents its <a>author</a>.
     </p>
     <ul>
-      <li>Indirectly, by <a href="#html-to-activitypub">declaring</a> that an HTML document and an ActivityPub object represent the same resource. The <a href="https://www.w3.org/TR/activitystreams-vocabulary/#dfn-attributedto">attributedTo</a> property of the ActivityPub object links to its author.</li>
-      <li>Indirectly, by declaring that an HTML document has an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-author">author</a> relationship with another HTML document, if that author HTML document in turn has an ActivityPub object that  <a href="#html-to-activitypub">represents the same resource</a>.</li>
+      <li>Indirectly, by <a href="#html-to-activitypub">declaring</a> that an <a>HTML document</a> and an <a>ActivityPub object</a> represent the same resource. The <a href="https://www.w3.org/TR/activitystreams-vocabulary/#dfn-attributedto">attributedTo</a> property of the <a>ActivityPub object</a> links to its <a>author</a>.</li>
+      <li>Indirectly, by declaring that an <a>HTML document</a> has an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-author">author</a> relationship with another <a>HTML document</a>, if that <a>author</a> <a>HTML document</a> in turn has an <a>ActivityPub object</a> that  <a href="#html-to-activitypub">represents the same resource</a>.</li>
       <li>Directly, using one of the following techniques.</li>
     </ul>
     <figure id="fig-author-discovery">
@@ -510,13 +510,13 @@
         alt="An HTML document links to its author's ActivityPub object directly,
             through its alternate ActivityPub object using attributedTo,
             or through its author's HTML page and that page's alternate ActivityPub object.">
-      <figcaption>Direct and indirect paths from an HTML document to its author's ActivityPub object.</figcaption>
+      <figcaption>Direct and indirect paths from an <a>HTML document</a> to its <a data-lt="author">author's</a> <a>ActivityPub object</a>.</figcaption>
     </figure>
-    <p>These direct techniques are especially valuable when intermediate representations like an author HTML page or a content ActivityPub object are not implemented.</p>
+    <p>These direct techniques are especially valuable when intermediate representations like an <a>author</a> HTML page or a content <a>ActivityPub object</a> are not implemented.</p>
     <section id="url-to-author-activitypub-link-header">
       <h3>HTTP Link header</h3>
       <p>Publishers SHOULD provide a <code>Link</code> header to identify
-      the author of an HTML page. The <code>rel</code> property MUST be  <code>author</code> and the <code>type</code> property SHOULD be
+      the <a>author</a> of an HTML page. The <code>rel</code> property MUST be  <code>author</code> and the <code>type</code> property SHOULD be
       <code>application/activity+json</code> or its equivalent <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>.</p>
       <aside class="example">
         <p>Given an HTML page at
@@ -539,10 +539,10 @@
         result; one represents information about the <code>Video</code> in an alternate format, and the
         other represents the <code>Person</code> that authored the
         video. The <code>rel</code> value of "author" distinguishes
-        the author link.</p>
+        the <a>author</a> link.</p>
       </aside>
       <aside class="example">
-        <p>As an example with an acct: URI for the author,
+        <p>As an example with an acct: URI for the <a>author</a>,
           given an HTML page at
         <code>https://html.example/files/event-229.html</code> that
         represents an <code>Event</code> object, the consumer can
@@ -563,14 +563,14 @@
     <section id="html-to-author-activitypub-link-element">
       <h3>HTML &lt;link&gt; element</h3>
       <p>Publishers SHOULD provide a <code>link</code> element to identify
-      the author of an HTML page. The <code>rel</code> property MUST be  <code>author</code> and the <code>type</code> property MUST be
+      the <a>author</a> of an HTML page. The <code>rel</code> property MUST be  <code>author</code> and the <code>type</code> property MUST be
       <code>application/activity+json</code> or its equivalent <code>application/ld+json; profile="https://www.w3.org/ns/activitystreams"</code>.</p>
       <aside class="example">
         <p>Given an HTML page at
         <code>https://html.example/files/document-40.html</code>
         that represents a <code>Document</code> object, the
         publisher can use the following HTML to indicate the URL of
-        the ActivityPub object representation of the author of the document:</p>
+        the <a>ActivityPub object</a> representation of the <a>author</a> of the document:</p>
         <pre class="HTML">
           &lt;!doctype html&gt;
           &lt;html&gt;
@@ -591,7 +591,7 @@
         <p>For an HTML page at
         <code>https://html.example/files/image-55.html</code>
         that represents an <code>Image</code> object, the
-        publisher can use the following HTML to indicate the author’s acct: URI:</p>
+        publisher can use the following HTML to indicate the <a data-lt="author">author’s</a> acct: URI:</p>
         <pre class="HTML">
           &lt;!doctype html&gt;
           &lt;html&gt;
@@ -643,17 +643,17 @@
     <ul>
       <li><em>As a Web user, when viewing a Web page, I want to
       <code>Like</code> the contents, so that I can share it with
-      my followers, let the author know I appreciated it, and save
+      my followers, let the <a>author</a> know I appreciated it, and save
       it to my <code>liked</code> collection.</em> A browser-based
       ActivityPub API client could submit a <code>Like</code>
       activity to the user's ActivityPub server, but it would need
-      to know the ID of the ActivityPub object that represents the same resource as the page.</li>
+      to know the ID of the <a>ActivityPub object</a> that represents the same resource as the page.</li>
       <li><em>As a Web user, when viewing a Web page, I want to
       <code>Announce</code> the contents, so that I can share it
       with my followers.</em> A browser-based ActivityPub API
       client could submit a <code>Announce</code> activity to the
       user's ActivityPub server, but it would need to know the ID
-      of the ActivityPub object that represents the same resource as the page.</li>
+      of the <a>ActivityPub object</a> that represents the same resource as the page.</li>
       <li><em>As a Web user, when viewing an actor's profile, I
       want to <code>Follow</code> the actor, so that I can get
       updates about their activities in my inbox.</em> A
@@ -670,12 +670,12 @@
       know the actor ID of the actor whose profile is being
       viewed.</li>
       <li><em>As a Web user, when viewing an image page in my
-      browser, I want to send a direct message to the author, to
+      browser, I want to send a direct message to the <a>author</a>, to
       share information or give feedback.</em> A browser-based
       ActivityPub API client could send a <code>Note</code>
       activity to the user's ActivityPub server, with the image's
-      author's actor ID in the <code>to</code> property, but the
-      API client would need to know the actor ID of the author of
+      <a data-lt="author">author's</a> actor ID in the <code>to</code> property, but the
+      API client would need to know the actor ID of the <a>author</a> of
       the image.</li>
       <li><em>As a social network client user, when I see a link in
       the content of a social media post, I want to load the
@@ -719,11 +719,11 @@
         are four default domain names used:
         <ul>
           <li><code>ap.example</code> - A server that primarily
-          provides ActivityPub objects.</li>
+          provides <a data-lt="ActivityPub object">ActivityPub objects</a>.</li>
           <li><code>html.example</code> - A server that primarily
-          provides HTML documents.</li>
+          provides <a data-lt="HTML document">HTML documents</a>.</li>
           <li><code>mixed.example</code> - A server that provides
-          both ActivityPub objects and HTML documents.</li>
+          both <a data-lt="ActivityPub object">ActivityPub objects</a> and <a data-lt="HTML document">HTML documents</a>.</li>
           <li><code>media.example</code> - A server that provides
           primarily binary files, such as images, video, or audio.</li>
         </ul>Other names may be used when additional examples are
@@ -733,8 +733,8 @@
       be opaque; none of the paths in this document have semantic
       meaning unless otherwise specified.</li>
       <li><code>{type}</code> is the content type of the resource.
-      This will usually be the lowercase version of the ActivityPub
-      object type, such as <code>Note</code>, <code>Person</code>,
+      This will usually be the lowercase version of the <a data-lt="ActivityPub object">ActivityPub
+      object</a> type, such as <code>Note</code>, <code>Person</code>,
       or <code>Image</code>.</li>
       <li><code>{ordinal}</code> is an ordinal number, when
       multiple objects are being described in the same
@@ -745,7 +745,7 @@
         including:
         <ul>
           <li><code>.jsonld</code> for JSON-LD documents</li>
-          <li><code>.html</code> for HTML documents</li>
+          <li><code>.html</code> for <a data-lt="HTML document">HTML documents</a></li>
           <li><code>.png</code> for PNG images, <code>.jpg</code>
           for JPEG images, etc.</li>
         </ul>Extensions may be left off of the URL, especially if
@@ -764,7 +764,7 @@
   <section id="resource-types" class="appendix">
     <h2>Applicable resource types</h2>
     <p>Unless otherwise specified, the techniques described in this document
-    can be used with any ActivityPub object type. The
+    can be used with any <a>ActivityPub object</a> type. The
     best-defined groups of AS2 types for HTML discovery are actor
     types:</p>
     <ul>
@@ -800,9 +800,9 @@
       <li>16 Nov 2024: Initial version.</li>
       <li>9 Mar 2025: Restructured document to focus on input types and output types.</li>
       <li>12 Jun 2025: Shorten introduction. Move use cases, URL formats, and relevant resource types to appendices. Remove redundant best practices for consumers. Other readability improvements.</li>
-      <li>13 May 2026: Add references. Change HTTP status code from 308 to 303. Improve Accept: header to include q-values. Add discovery of acct: URIs for authors. Correct nesting level of headers. Update RFC 7231 references to RFC 9110.</li>
+      <li>13 May 2026: Add references. Change HTTP status code from 308 to 303. Improve Accept: header to include q-values. Add discovery of acct: URIs for <a data-lt="author">authors</a>. Correct nesting level of headers. Update RFC 7231 references to RFC 9110.</li>
       <li>15 May 2026: Move fediverse:creator to its own section.</li>
-      <li>15 July 2026: Add binary file representation for image in embedded JSON. Clarified ambiguity between ActivityPub objects and Activity Streams Documents.</li>
+      <li>15 July 2026: Add binary file representation for image in embedded JSON. Clarified ambiguity between <a data-lt="ActivityPub object">ActivityPub objects</a> and Activity Streams Documents.</li>
     </ul>
   </section>
 </body>
