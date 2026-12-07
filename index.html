@@ -279,7 +279,7 @@
       ActivityPub and WebFinger</a> report. However, WebFinger can
       be used to find metadata about other resources, including
       HTML pages with <code>https:</code> URLs.</p>
-      <p>Publishers MAY include a link in the <code>links</code> property of a Webfinger response for an HTML document identifying the ActivityPub object that is an alternate representation. The <code>rel</code> property of the link MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.</p>
+      <p>Publishers MAY include a link in the <code>links</code> property of a WebFinger response for an HTML document identifying the ActivityPub object that is an alternate representation. The <code>rel</code> property of the link MUST be <code>alternate</code>. The <code>type</code> property MUST be either <code>application/activity+json</code> or its synonym, <code>application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>. The <code>href</code> property MUST be the identifier for the ActivityPub object.</p>
       <aside class="example">
         <p>Given a URL for a document, like
         <code>https://html.example/group-1.html</code>, a GET request
@@ -429,14 +429,14 @@
     </section>
     <section id="id-to-html-webfinger">
       <h3>WebFinger</h3>
-      <p>Publishers MAY identify the HTML representation of the resource in the Webfinger output for an ActivityPub object identifier.</p>
+      <p>Publishers MAY identify the HTML representation of the resource in the WebFinger output for an ActivityPub object identifier.</p>
       <p>Publishers SHOULD include a link object in the <code>links</code> property of the output with a <code>rel</code> property set to <code>alternate</code>, the <code>type</code> property set to <code>text/html</code>, and the <code>href</code> property set to the URL of the related HTML page.</p>
       <p>Publishers MAY include a link object in the <code>links</code> property of the output with a <code>rel</code> property
       set to <code>http://webfinger.net/rel/profile-page</code> and the <code>href</code> property set to the URL of the related HTML page. The link's <code>type</code> property MAY be set to <code>text/html</code>.</p>
       <aside class="example">
         <p>Given an ActivityPub <code>Place</code> object at
         <code>https://ap.example/geo/place-7.jsonld</code>, a
-        consumer could use a Webfinger query to find the HTML page
+        consumer could use a WebFinger query to find the HTML page
         for the object:</p>
         <pre class="HTTP">
           GET /.well-known/webfinger?resource=https%3A%2F%2Fap.example%2Fgeo%2Fplace-7.jsonld HTTP/1.1
@@ -690,14 +690,14 @@
       affordances for interacting with the object, such as liking,
       sharing, or replying.</li>
       <li><em>As a social network client user, when I see a
-      Webfinger handle mentioned in a social media post, I want to
+      WebFinger handle mentioned in a social media post, I want to
       follow a link to the actor's profile page, so I can learn
-      more about them.</em> Converting a Webfinger address into an
+      more about them.</em> Converting a WebFinger address into an
       ActivityPub actor ID is well-covered in the ActivityPub and
-      Webfinger report, but the next step of converting an actor ID
+      WebFinger report, but the next step of converting an actor ID
       to a profile page is not.</li>
       <li><em>As a social network client user, when I see a
-      Webfinger handle mentioned in a social media post, I want to
+      WebFinger handle mentioned in a social media post, I want to
       load the actor's profile into my social network client, so I
       can interact directly with it.</em> If the link in the
       <code>content</code> is to the actor's profile page, it's
