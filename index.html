@@ -39,7 +39,7 @@
   <section class="informative">
     <h2>Introduction</h2>
     <p>[[ActivityPub]] is a standard for publishing structured social
-    network data on the Web format in <a data-cite="activitystreams-core">Activity Streams</a> format and distributing that data from client to server and from server to server.</p>
+    network data on the Web in <a href="https://www.w3.org/TR/activitystreams-core/">Activity Streams</a> format and distributing that data from client to server and from server to server.</p>
     <p>Social data is a <a data-cite="WEBARCH#def-resource">resource</a> like a person, image, or place. That resource can have multiple <a data-cite="WEBARCH#def-representation">representations</a>. Representations often differ by <a data-cite="WEBARCH#representation-types">media type</a>.</p>
     <p>One representation is an <dfn>ActivityPub object</dfn>, as described in the <a href="https://www.w3.org/TR/activitypub/#obj">Objects</a> section of the <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> recommendation. The <a>ActivityPub object</a> has an <code>id</code> property which is dereferenceable, as described in <a href="https://www.w3.org/TR/activitypub/#obj-id">Object Identifiers</a>.</p>
     <p>An ActivityPub object may be serialized as the root value of an <a href="https://www.w3.org/TR/activitystreams-core/#dfn-activity-streams-document">Activity Streams Document</a>, in which case its <code>id</code> value is the URL of the document. It may also be embedded within another ActivityPub object, in which case its <code>id</code> value is an <a href="https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5">URL with a fragment identifier</a>.</p>
