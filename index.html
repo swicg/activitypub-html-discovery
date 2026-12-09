@@ -43,7 +43,7 @@
     from client to server and from server to server. This document
     describes several methods for discovering the <a data-lt="ActivityPub object">ActivityPub
     object</a> that represents the same resource as an [[HTML]] page, and conversely the HTML page that represents the same resource as an <a>ActivityPub object</a>.</p>
-    <p>Social data is a "resource" like a person, image, or place. That resource can have multiple representations. Representations often differ by media type.</p>
+    <p>Social data is a <a data-cite="WEBARCH#def-resource">resource</a> like a person, image, or place. That resource can have multiple <a data-cite="WEBARCH#def-representation">representations</a>. Representations often differ by <a data-cite="WEBARCH#representation-types">media type</a>.</p>
     <p>One representation is an <dfn>ActivityPub object</dfn>, as described in the <a href="https://www.w3.org/TR/activitypub/#obj">Objects</a> section of the <a href="https://www.w3.org/TR/activitypub/">ActivityPub</a> recommendation. The <a>ActivityPub object</a> has an <code>id</code> property which is dereferenceable, as described in <a href="https://www.w3.org/TR/activitypub/#obj-id">Object Identifiers</a>.</p>
     <p>Another representation is an <dfn>HTML document</dfn>. The HTML representation will also have a URL. The object <code>id</code> and <a>HTML document</a> URL may be the same URL.</p>
     <p>The <a>ActivityPub object</a> and the <a>HTML document</a> have an <a href="https://html.spec.whatwg.org/multipage/links.html#link-type-alternate">"alternate"</a> relationship, which in the HTML documentation is defined as "an alternate representation of the current document."</p>
